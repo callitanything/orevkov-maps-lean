@@ -1,0 +1,169 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Orevkov maps of topological degree at most nine: the enumeration of their numerical data"
+  description: >-
+    Orevkov maps are possible counterexamples to the plane Jacobian conjecture of the kind that
+    S. Yu. Orevkov considered in 2001: non-injective polynomial maps of the complex plane with
+    constant non-zero Jacobian determinant, whose branch curve has one place at infinity and two
+    characteristic pairs there, with one dicritical component, and with one further property of
+    the boundary. Orevkov attached integers to the boundary curves of a compactification of such
+    a map (ramification indices, degrees, numbers of points and determinants of chains of curves)
+    and stated relations between them. The formalization proves, in Lean 4 with Mathlib, the
+    finite enumeration that paper I (R. Adachi, "Orevkov maps: the boundary of a possible
+    counterexample to the plane Jacobian conjecture") uses for its Corollary 1.3: the only
+    integer data satisfying the relations with topological degree N = n1 m1 at most 9 are one
+    explicit solution, with N = 9. The geometric facts enter as hypotheses: the structure
+    BoundaryData packages the integers together with Orevkov's relations (10)-(15), positivity
+    conditions and two relations from paper I, and the theorem is a statement about integers.
+    That the data of an Orevkov map satisfy these hypotheses is proved in paper I and is not
+    formalized. The repository also contains the other Lean files that paper I's appendix lists
+    (determinants of weighted trees and arithmetic of the relations); only the enumeration is
+    compared by Comparator.
+  authors:
+    - "Ryosuke Adachi"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ryosuke Adachi"
+
+classification:
+  # math.AG and 14R15 (Jacobian problem): the result is a step in the study of possible
+  # counterexamples to the plane Jacobian conjecture. 11D72 (Diophantine equations in many
+  # variables): the formal statement itself is the enumeration of the integer solutions, with a
+  # bound, of a system of polynomial equations in 28 integer unknowns.
+  arxiv: ["math.AG"]
+  msc2020: ["14R15", "11D72"]
+
+sources:
+  - title: "Orevkov maps: the boundary of a possible counterexample to the plane Jacobian conjecture"
+    authors:
+      - "Ryosuke Adachi"
+    id: "hexagon:2612.00809"
+    type: "paper"
+    location: >-
+      Corollary 1.3 and its proof in Section 9 (the enumeration and the data (9.1));
+      Definition 5.17 (the numerical data); Proposition 6.1 and Lemma 6.2 (the relations and
+      positivity); Appendix A (the correspondence with the Lean files). Numbers as in the version
+      of 2026-12-08.
+    relationship: "formalizes"
+    note: >-
+      The compared theorem is the finite enumeration in the proof of Corollary 1.3. Paper I proves
+      that the numerical data of every Orevkov map satisfy the hypotheses of BoundaryData; that
+      geometric part, and the final step of Corollary 1.3 (for N = 9, the degrees (64, 48) of the
+      map, which earlier work by Moh, by Valqui, Guccione and Guccione, and by Guccione, Guccione,
+      Horruitiner and Valqui excludes), are not formalized.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "Counterexamples to the \"Jacobian conjecture at infinity\""
+    authors:
+      - "S. Yu. Orevkov"
+    type: "paper"
+    location: "Proc. Steklov Inst. Math. 235 (2001), 173-201, Section 2.4, relations (8)-(15) and solution (17)"
+    relationship: "background"
+    note: >-
+      Orevkov states the relations (8)-(15) from figures of the boundary given without proof, and
+      reports in Section 2.4 that a computer program finds no positive integral solution with
+      N = m1 n1 < 9 and a unique one, (17), with N = 9. The program and the enumeration are not
+      published; Proposition 2.5 there proves only that the solutions with a given N are finitely
+      many. The hypotheses of BoundaryData are not literally Orevkov's system (see fidelity).
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: the theorem PlaneJacobian.Orevkov.BoundaryData.eq_S1_of_degree_le_nine, that
+    every BoundaryData with n1 m1 <= 9 has the values of the data S(1) of paper I (with n1 m1 = 9,
+    d_T = 1 and d_A = -1). BoundaryData consists of 28 integers (the numerical data of paper I's
+    Definition 5.17, with x = -d_infinity, and the determinants d_T, d_A of two branches at the
+    curve L2~) and the following hypotheses: positivity of the data other than k_R, d_D, d_2, x,
+    d_T, d_A (with k_D, k_Q, k_2 >= 0); Orevkov's relations (11)-(14) with denominators cleared;
+    relations (10) and (15) in the more general form (6.1) of paper I that involves d_T; the edge
+    formula -d_infinity d_A = d_Lambda - d_T d_2~ d_H; and the disjunction that Orevkov's
+    Proclaim 1.3 (c) and negative definiteness give at L2~ for the three positions of the line at
+    infinity. Not formalized: all geometry (the compactifications, the shape of the boundary,
+    and the derivation of each hypothesis from it, which is the main content of paper I); the
+    identity N = n1 m1 for the topological degree; Orevkov's relations (8) and (9), which are not
+    hypotheses, so that d_2' (which relation (9) fixes to 23) is left undetermined; and the step
+    from the enumeration to Corollary 1.3 for N = 9, which rests on cited exclusions of the
+    degrees (64, 48). The theorem holds for all integers satisfying the hypotheses; for an
+    Orevkov map paper I proves the hypotheses with d_T = 1. The hypotheses are satisfiable: the
+    library defines the instance seriesIII 1 with these values.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  # No axiom is declared. The schema asks for every axiom used, standard ones included: the
+  # compared theorem depends on these three (#print axioms; the permitted axioms of comparator.json).
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Fable 5.2", "Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        A main Claude Code session, directed by the author, designed the Lean statements, the
+        definitions and the hypothesis structures, and checked them numerically before any proof
+        was written (for this theorem: the data S(e) satisfy every hypothesis, and a separate
+        search of the solutions of Orevkov's relations finds only S(1) with N <= 9). Subagents wrote the proofs; lake build checked
+        them, and the main session checked that the statements were unchanged and that no sorry
+        or extra axiom remained. The numerical checks are in the author's research repository and
+        are not part of this repository.
+      cost:
+        wall_time: "about five days (2026-12-04 to 2026-12-08), alongside the writing of paper I"
+        spend_usd: "subscription-based"
+        hardware: "cloud models; builds on a local machine"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: >-
+    The mathematics of paper I, its computations, the Lean formalization and the text were
+    produced with Claude Fable 5.2 and Claude Opus 5.5 (Anthropic), as the paper's AI disclosure
+    states. The author chose the problems and the standards, directed the work, and is
+    responsible for the submission. Challenge.lean repeats the structure BoundaryData of
+    PlaneJacobian/Orevkov/LinePosition.lean with the same definition, with docstrings added, so
+    that Comparator compares the theorem against the library's structure.
+
+fidelity:
+  divergences: >-
+    The compared theorem is not literally Orevkov's statement about the solutions of (8)-(15).
+    Its hypotheses omit (8) and (9) and part of the positivity, state (10) and (15) in a form
+    with the determinant d_T (which the theorem shows to be 1), and add two hypotheses from paper
+    I (the edge formula for d_A and the disjunction from Proclaim 1.3 (c)) that are not in
+    Orevkov's system. Its conclusion includes d_T = 1 and d_A = -1, and omits d_2' = 23, which
+    needs (9). Paper I proves that the numerical data of an Orevkov map satisfy all hypotheses,
+    so the theorem gives the enumeration that paper I uses; the converse (that every solution of
+    Orevkov's system with N <= 9 is a BoundaryData) is not claimed. In Lean, x denotes
+    -d_infinity, and names such as tdD stand for d~_D.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Independent AI readers (Claude Fable 5.2 subagents) of paper I"
+  notes: >-
+    Independent AI readings of paper I checked that the statements, hypotheses and names of the Lean theorems listed in the paper's appendix
+    (including BoundaryData and eq_seriesIII_one) agree with the paper, that their axioms are
+    propext, Classical.choice and Quot.sound, and, with their own script, that the relations have
+    no solution with N < 9 and one with N = 9. They did not read the Lean proofs, which lake
+    build and Comparator check. No human expert review of the formalization has been performed.
+
+alignment:
+  namespace: "PlaneJacobian.Orevkov"
+  statements:
+    - source: "Paper I, proof of Corollary 1.3 (Section 9): the numerical data with N <= 9 are those of (9.1)"
+      lean: "PlaneJacobian.Orevkov.BoundaryData.eq_S1_of_degree_le_nine"
+      module: "Challenge (statement), Solution (proof)"
+      status: "proved"
+      note: >-
+        The Solution proves it by PlaneJacobian.Orevkov.BoundaryData.eq_seriesIII_one in the
+        module PlaneJacobian.Orevkov.Examples, which paper I's appendix names for this
+        enumeration. The data d_2' is not determined (relation (9) is not a hypothesis).
+    - source: "Paper I, Definition 5.17, Proposition 6.1, Lemma 6.2 and Appendix A: the numerical data and the hypotheses"
+      lean: "PlaneJacobian.Orevkov.BoundaryData"
+      module: "Challenge (repeated from PlaneJacobian.Orevkov.LinePosition)"
+      status: "definition"
+      note: >-
+        A structure of integers and hypotheses; each field's docstring gives its meaning in paper
+        I and Orevkov's name for it.
+
+acknowledgements: >-
+  Mathlib and the Lean 4 toolchain; the Palomar template (scripts/verify-comparator.sh).

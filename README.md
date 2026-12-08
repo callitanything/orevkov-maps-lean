@@ -3,12 +3,49 @@
 This repository contains the Lean 4 files that accompany the paper
 
 - R. Adachi, *Orevkov maps: the boundary of a possible counterexample to the plane Jacobian
-  conjecture*.
+  conjecture* (paper I below).
 
 The appendix of the paper ("Formalization") lists which statements of the paper are proved here,
 with the names of the Lean theorems. The geometric facts that the proofs use are stated as the
 hypotheses of structures (`BoundaryData`, `LeafData`, `ShapeData`, `OrevkovData`); the appendix
 says which statement of the paper gives each hypothesis.
+
+## The statement checked by Comparator
+
+`Challenge.lean` states one theorem, `PlaneJacobian.Orevkov.BoundaryData.eq_S1_of_degree_le_nine`,
+and `Solution.lean` proves it from `BoundaryData.eq_seriesIII_one` in
+`PlaneJacobian/Orevkov/Examples.lean` (`comparator.json`; run `scripts/verify-comparator.sh`).
+
+*What it says.* An Orevkov map is a non-injective polynomial map `ℂ² → ℂ²` with constant non-zero
+Jacobian determinant (a counterexample to the plane Jacobian conjecture) of the kind that S. Yu.
+Orevkov considered in 2001: its branch curve has one place at infinity and two characteristic
+pairs there, it has one dicritical component, and exactly one boundary curve of the compactified
+domain lies over a distinguished curve `L₁` of the boundary of the compactified range. Orevkov
+attached some thirty integers to the boundary curves of such a map (ramification indices, degrees,
+numbers of points, determinants of chains of curves) and stated relations (8)–(15) between them.
+The structure `BoundaryData` consists of these integers and, as hypotheses, Orevkov's relations
+(10)–(15), positivity conditions, and two further relations from paper I. The theorem says: if
+`n₁ m₁ ≤ 9`, all the integers except `d₂'` take the values of one solution, called `𝔖(1)` in
+paper I (with `n₁ m₁ = 9`). For an Orevkov map, `n₁ m₁` is its topological
+degree `N` (the number of preimages of a general point). This is the finite enumeration in the
+proof of Corollary 1.3 of paper I (every Orevkov map has topological degree at least 10).
+
+*Limitations.*
+
+- The geometry is not formalized. That the integers of an Orevkov map satisfy the hypotheses of
+  `BoundaryData` is proved in paper I, not in Lean. The theorem is a statement about integers.
+- Orevkov's relations (8) (coprimality) and (9) are not hypotheses, so the theorem does not
+  determine the integer `d₂'`; relation (9) gives `d₂' = 23`. Relations (10) and (15) are taken in
+  a more general form (with the determinant `d_T`, which the theorem shows to be `1`).
+- The rest of Corollary 1.3 is not formalized: for `N = 9`, paper I computes the degrees
+  `(64, 48)` of the map and cites earlier work that excludes them.
+
+*Sources.* The relations and the names follow Orevkov, *Counterexamples to the "Jacobian
+conjecture at infinity"*, Proc. Steklov Inst. Math. 235 (2001), 173–201, §2.4. Orevkov reports
+that a computer search finds no solution of his relations with `N < 9` and exactly one with `N = 9`;
+the search itself is not published. Paper I proves the relations for Orevkov maps and uses this
+enumeration in the proof of Corollary 1.3. We have not searched systematically for earlier
+formalizations and know of none.
 
 ## Building
 
@@ -18,22 +55,30 @@ The files are written for Lean `v4.37.0-rc1` and Mathlib at the tag of the same 
 ```
 lake exe cache get
 lake build
+./scripts/verify-comparator.sh   # needs Linux and bubblewrap
 ```
 
-The files contain no `sorry` and declare no axioms. The theorems listed in the paper depend only on
-the axioms `propext`, `Classical.choice` and `Quot.sound` (check with `#print axioms`).
+The files contain no `sorry` other than the statement in `Challenge.lean`, and declare no axioms.
+The theorems listed in the paper depend only on the axioms `propext`, `Classical.choice` and
+`Quot.sound` (check with `#print axioms`).
 
 ## Files
 
 `PlaneJacobian/Orevkov/`: `Chain`, `Forest`, `ForestMatrix`, `Dual` (determinants of weighted
 trees), `Reduced`, `Proclaim`, `Shape`, `Relations`, `LinePosition` and `Examples` (the numerical
 data of Orevkov maps and their relations). Comments in the files refer to statements of the paper
-by their LaTeX labels.
+by their LaTeX labels. `Challenge.lean`, `Solution.lean`, `comparator.json` and
+`formalization.yaml` are the submission to the Palomar registry; `scripts/verify-comparator.sh` is
+copied from the Palomar template.
 
-## AI disclosure
+## Authorship and AI disclosure
 
 The Lean files were written with Claude Fable 5.2 and Claude Opus 5.5 (Anthropic), as stated in
-the paper.
+the paper. The author directed the work: the statements and the hypotheses of the structures were
+designed in an AI session under his direction and checked numerically before the proofs were
+written by AI agents; `lake build` and Comparator check the proofs. The paper was read by
+independent AI readers, who compared the Lean statements and hypotheses with the paper. No human
+expert has reviewed the formalization.
 
 ## License
 
