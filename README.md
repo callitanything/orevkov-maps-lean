@@ -3,7 +3,8 @@
 This repository contains the Lean 4 files that accompany the paper
 
 - R. Adachi, *Orevkov maps: the boundary of a possible counterexample to the plane Jacobian
-  conjecture* (paper I below).
+  conjecture*, Hexagon preprint hexagon:2612.00809
+  (<https://hexagonmath.org/2612.00809v2>; paper I below).
 
 The appendix of the paper ("Formalization") lists which statements of the paper are proved here,
 with the names of the Lean theorems. The geometric facts that the proofs use are stated as the
