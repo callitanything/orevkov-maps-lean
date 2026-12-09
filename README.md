@@ -24,12 +24,14 @@ Jacobian determinant (a counterexample to the plane Jacobian conjecture) of the 
 Orevkov considered in 2001: its branch curve has one place at infinity and two characteristic
 pairs there, it has one dicritical component, and exactly one boundary curve of the compactified
 domain lies over a distinguished curve `L₁` of the boundary of the compactified range. Orevkov
-attached some thirty integers to the boundary curves of such a map (ramification indices, degrees,
-numbers of points, determinants of chains of curves) and stated relations (8)–(15) between them.
-The structure `BoundaryData` consists of these integers and, as hypotheses, Orevkov's relations
-(10)–(15), positivity conditions, and two further relations from paper I. The theorem says: if
-`n₁ m₁ ≤ 9`, all the integers except `d₂'` take the values of one solution, called `𝔖(1)` in
-paper I (with `n₁ m₁ = 9`). For an Orevkov map, `n₁ m₁` is its topological
+attached integers to the boundary curves of such a map (ramification indices, degrees, numbers
+of points, determinants of chains of curves) and stated relations (8)–(15) between them. The
+structure `BoundaryData` consists of 28 integers (26 of Orevkov's and two determinants `d_T`,
+`d_A` from paper I) and, as hypotheses, sign conditions, Orevkov's relations (11)–(14),
+relations (10) and (15) in a more general form, and two further relations from paper I. The theorem assumes in
+addition Orevkov's relation (9), `d₂' = d_R d_D d₂ - d_Q`, and says: if `n₁ m₁ ≤ 9`, all the
+28 integers take the values (9.1) of one solution, called `𝔖(1)` in paper I (with `n₁ m₁ = 9`
+and `d₂' = 23`), together with `d_T = 1` and `d_A = -1`. For an Orevkov map, `n₁ m₁` is its topological
 degree `N` (the number of preimages of a general point). This is the finite enumeration in the
 proof of Corollary 1.3 of paper I (every Orevkov map has topological degree at least 10).
 
@@ -37,9 +39,11 @@ proof of Corollary 1.3 of paper I (every Orevkov map has topological degree at l
 
 - The geometry is not formalized. That the integers of an Orevkov map satisfy the hypotheses of
   `BoundaryData` is proved in paper I, not in Lean. The theorem is a statement about integers.
-- Orevkov's relations (8) (coprimality) and (9) are not hypotheses, so the theorem does not
-  determine the integer `d₂'`; relation (9) gives `d₂' = 23`. Relations (10) and (15) are taken in
-  a more general form (with the determinant `d_T`, which the theorem shows to be `1`).
+- Orevkov's relation (8) (coprimality) is not a hypothesis; the theorem does not need it.
+  Relation (9) is a hypothesis of the theorem and not a field of `BoundaryData`; without it the
+  integer `d₂'` could be any positive integer, as no field other than `d₂'_pos` involves it. Relations (10) and
+  (15) are taken in a more general form (with the determinant `d_T`, which the theorem shows to
+  be `1`).
 - The rest of Corollary 1.3 is not formalized: for `N = 9`, paper I computes the degrees
   `(64, 48)` of the map and cites earlier work that excludes them.
 

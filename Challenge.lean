@@ -22,13 +22,14 @@ a statement about integers.
 
 The theorem `BoundaryData.eq_S1_of_degree_le_nine` is the finite enumeration that paper I uses for
 its Corollary 1.3: the topological degree of an Orevkov map is `N = n₁ m₁`, and the only data with
-`N ≤ 9` are the data `𝔖(1)` (paper I, (9.1)). For the solutions of his relations (8)–(15),
-Orevkov reports the corresponding result in §2.4 as the output of a computer program; the
-enumeration itself is not printed.
+`N ≤ 9` that also satisfy Orevkov's relation (9) are the data `𝔖(1)` (paper I, (9.1)). For the
+solutions of his relations (8)–(15), Orevkov reports the corresponding result in §2.4 as the output
+of a computer program; the enumeration itself is not printed.
 
 ## Notation and conventions
 
-Numbers of statements refer to the version of paper I of 2026-12-08. Names follow Definition 5.17
+Numbers of statements refer to versions 1 (2026-12-08) and 2 (2026-12-09) of paper I, which
+number the statements alike. Names follow Definition 5.17
 of paper I: `tdD` is `d̃_D`, `td₁'` is `d̃₁'`, `ιQ` is `ι_Q`, `kR` is `k_R`, `dΛ` is `d_Λ`, and so
 on. A *determinant* is the determinant of minus the intersection matrix of a curve made of
 boundary curves; the empty curve has determinant `1`. A plain symbol refers to the
@@ -42,10 +43,14 @@ with `d_∞ = det L̂_∞`.
 * Relations (10)–(15) of Orevkov are fields, with the denominators cleared. Relations (10) and
   (15) are in the form that holds before the determinant `d_T` is known to be `1`.
 * Two more fields come from paper I: the edge formula `rel_dA` and the disjunction `proclaim`.
-* Orevkov's relations (8) (two coprimality conditions) and (9) (`d₂' = d_R d_D d₂ - d_Q`) are not
-  fields. Because (9) is absent, the theorem does not determine `d₂'`; with (9) it is `23`.
-* Positivity is assumed for the data other than `k_R`, `d_D`, `d₂`, `x`, `d_T`, `d_A` (for which
-  nothing is assumed), with `k_D, k_Q, k₂ ≥ 0`.
+* Orevkov's relation (9), `d₂' = d_R d_D d₂ - d_Q` (paper I, (Or9)), is not a field: it is the
+  only relation that involves `d₂'`, and the theorem takes it as a separate hypothesis. With it,
+  the theorem determines every field, `d₂' = 23` included.
+* Orevkov's relation (8) (two coprimality conditions) is not assumed; the theorem does not need it.
+* Signs: `0 < ·` is a field for the 19 data other than `k_R`, `k_D`, `k_Q`, `k₂`, `d_D`, `d₂`,
+  `x`, `d_T`, `d_A`; `0 ≤ ·` is a field for `k_D`, `k_Q`, `k₂`; no field assumes a sign of `k_R`,
+  `d_D`, `d₂`, `x`, `d_T`, `d_A`. Of these six, only `d_T` occurs in a sign condition: one member
+  of the disjunction `proclaim` contains `1 ≤ d_T`.
 -/
 
 @[expose] public section
@@ -81,8 +86,8 @@ structure BoundaryData where
   /-- The ramification index of `f̂|_L̃₂` at the one point over `q₂` whose index may differ from
   `d₂` (Orevkov's `d₂`, which is not the `d₂` of this structure). -/
   ι₂ : ℤ
-  /-- The number of points of `L̃₁` over `p_R`, the point where the twig `γ_R` meets `L₁`
-  (Orevkov's `k₀`). -/
+  /-- The number of points of `L̃₁` over `p_R`, the point where the twig `γ_R` meets `L₁`; all of
+  them have ramification index `d_R` (Orevkov's `k₀`). -/
   kR : ℤ
   /-- The number of points of `L̃₁` of index `d_D` over `p_D`, the point where the twig `γ_D`
   meets `L₁` (Orevkov's `k₁`). -/
@@ -121,7 +126,8 @@ structure BoundaryData where
   /-- Orevkov's `x = -d_∞`, where `d_∞ = det L̂_∞`. -/
   x : ℤ
   /-- `d_T`, the determinant of the branch of `L̂` at `L̃₂` that contains `L̃₁`. Orevkov's Fig. 6
-  prints it as `1`; here it is assumed neither to be `1` nor to be positive. -/
+  prints it as `1`; here no field assumes `d_T = 1` or a sign of `d_T`, and only one member of
+  the disjunction `proclaim` contains `1 ≤ d_T`. -/
   dT : ℤ
   /-- `d_A`, the determinant of the branch of `L̂` at `L̃₂` that contains `D̃`. Nothing is assumed
   about its sign. -/
@@ -219,16 +225,17 @@ structure BoundaryData where
 
 /-- **The data of topological degree at most nine** (the enumeration in the proof of Corollary 1.3
 of paper I). If the topological degree `N = n₁ m₁` is at most `9`, then `N = 9` and the data are
-those of `𝔖(1)` (paper I, (9.1)):
+the values (9.1) of `𝔖(1)` in paper I, with `d_T = 1` and `d_A = -1`:
 `m₁ = 9`, `n₁ = n₂ = 1`, `n = 2`, `m = 1`, `d_H = 1`, `m₂ = 5`, `ι_Q = 5`, `ι_Λ = 2`,
 `ι_D = ι₂ = 1`, `k_R = 3`, `k_D = 2`, `k_Q = 4`, `k₂ = 1`, `d_R = 3`, `d_D = d₂ = 4`, `d_Q = 25`,
-`d̃_D = d̃₂ = 4`, `d̃_Q = 5`, `d̃₁' = d_Λ = 1`, `-d_∞ = 3`, `d_T = 1` and `d_A = -1`.
-The determinant `d₂'` is not determined here, as Orevkov's relation (9) is not a field of
-`BoundaryData`; relation (9) gives `d₂' = 23`. -/
-theorem BoundaryData.eq_S1_of_degree_le_nine (d : BoundaryData) (hN : d.n₁ * d.m₁ ≤ 9) :
+`d₂' = 23`, `d̃_D = d̃₂ = 4`, `d̃_Q = 5`, `d̃₁' = d_Λ = 1`, `-d_∞ = 3`, `d_T = 1` and `d_A = -1`.
+The hypothesis `h9` is Orevkov's relation (9), `d₂' = d_R d_D d₂ - d_Q`, which paper I proves
+((Or9)) and which is not a field of `BoundaryData`; it is used only for `d₂' = 23`. -/
+theorem BoundaryData.eq_S1_of_degree_le_nine (d : BoundaryData)
+    (h9 : d.d₂' = d.dR * d.dD * d.d₂ - d.dQ) (hN : d.n₁ * d.m₁ ≤ 9) :
     d.m₁ = 9 ∧ d.n₁ = 1 ∧ d.n = 2 ∧ d.m = 1 ∧ d.dH = 1 ∧ d.n₂ = 1 ∧ d.m₂ = 5 ∧ d.ιQ = 5 ∧
       d.ιΛ = 2 ∧ d.ιD = 1 ∧ d.ι₂ = 1 ∧ d.kR = 3 ∧ d.kD = 2 ∧ d.kQ = 4 ∧ d.k₂ = 1 ∧
-      d.dR = 3 ∧ d.dD = 4 ∧ d.d₂ = 4 ∧ d.dQ = 25 ∧ d.tdD = 4 ∧ d.td₂ = 4 ∧ d.tdQ = 5 ∧
+      d.dR = 3 ∧ d.d₂' = 23 ∧ d.dD = 4 ∧ d.d₂ = 4 ∧ d.dQ = 25 ∧ d.tdD = 4 ∧ d.td₂ = 4 ∧ d.tdQ = 5 ∧
       d.td₁' = 1 ∧ d.dΛ = 1 ∧ d.x = 3 ∧ d.dT = 1 ∧ d.dA = -1 := by
   sorry
 

@@ -12,15 +12,21 @@ project:
     a map (ramification indices, degrees, numbers of points and determinants of chains of curves)
     and stated relations between them. The formalization proves, in Lean 4 with Mathlib, the
     finite enumeration that paper I (R. Adachi, "Orevkov maps: the boundary of a possible
-    counterexample to the plane Jacobian conjecture") uses for its Corollary 1.3: the only
-    integer data satisfying the relations with topological degree N = n1 m1 at most 9 are one
-    explicit solution, with N = 9. The geometric facts enter as hypotheses: the structure
-    BoundaryData packages the integers together with Orevkov's relations (10)-(15), positivity
-    conditions and two relations from paper I, and the theorem is a statement about integers.
-    That the data of an Orevkov map satisfy these hypotheses is proved in paper I and is not
-    formalized. The repository also contains the other Lean files that paper I's appendix lists
-    (determinants of weighted trees and arithmetic of the relations); only the enumeration is
-    compared by Comparator.
+    counterexample to the plane Jacobian conjecture") uses for its Corollary 1.3. The geometric
+    facts enter as hypotheses: the structure BoundaryData consists of 28 integers (26 of
+    Orevkov's data and two determinants d_T, d_A from paper I) and, as hypotheses, sign
+    conditions, Orevkov's relations (11)-(14), relations (10) and (15) in a more general form
+    from paper I, and two further relations from paper I; the theorem adds Orevkov's relation
+    (9), the only relation besides the positivity of d_2' that involves the determinant d_2', as
+    a separate hypothesis. The theorem states that every system of 28 integers satisfying these
+    hypotheses with topological degree N = n1 m1 at most 9 has N = 9 and is uniquely determined:
+    it consists of the values of the solution S(1) of paper I, with d_T = 1 and d_A = -1. Without
+    (9), d_2' could be any positive integer. The theorem is a statement about integers. That the
+    data of an Orevkov map satisfy these hypotheses, (9) included, is proved in paper I and is
+    not formalized. The repository also contains the other Lean files that paper I's appendix
+    lists (determinants of weighted trees and arithmetic of the relations) and the Lean files and
+    scripts of a second paper on the same maps; only the enumeration is compared by
+    Comparator.
   authors:
     - "Ryosuke Adachi"
   license: "Apache-2.0"
@@ -43,8 +49,8 @@ sources:
     type: "paper"
     location: >-
       Corollary 1.3 and its proof in Section 9 (the enumeration and the data (9.1));
-      Definition 5.17 (the numerical data); Proposition 6.1 and Lemma 6.2 (the relations and
-      positivity); Appendix A (the correspondence with the Lean files). Numbers as in versions 1
+      Definition 5.17 (the numerical data); Lemma 4.6 (relation (Or9)); Proposition 6.1 and
+      Lemma 6.2 (the relations and positivity); Appendix A (the correspondence with the Lean files). Numbers as in versions 1
       (2026-12-08) and 2 (2026-12-09) of hexagon:2612.00809, which number the statements alike.
     relationship: "formalizes"
     note: >-
@@ -74,22 +80,26 @@ related_formalizations: []
 status:
   scope: >-
     Formalized: the theorem PlaneJacobian.Orevkov.BoundaryData.eq_S1_of_degree_le_nine, that
-    every BoundaryData with n1 m1 <= 9 has the values of the data S(1) of paper I (with n1 m1 = 9,
-    d_T = 1 and d_A = -1). BoundaryData consists of 28 integers (the numerical data of paper I's
-    Definition 5.17, with x = -d_infinity, and the determinants d_T, d_A of two branches at the
-    curve L2~) and the following hypotheses: positivity of the data other than k_R, d_D, d_2, x,
-    d_T, d_A (with k_D, k_Q, k_2 >= 0); Orevkov's relations (11)-(14) with denominators cleared;
+    every BoundaryData that satisfies Orevkov's relation (9), d_2' = d_R d_D d_2 - d_Q (a
+    hypothesis of the theorem), and has n1 m1 <= 9 has n1 m1 = 9 and, in all 28 fields, the
+    values (9.1) of the data S(1) of paper I (d_2' = 23 included) together with d_T = 1 and
+    d_A = -1. BoundaryData consists of 28 integers (the numerical data of paper I's Definition
+    5.17, with x = -d_infinity, and the determinants d_T, d_A of two branches at the curve L2~)
+    and the following hypotheses: 0 < for 19 of them (all but k_R, k_D, k_Q, k_2, d_D, d_2, x,
+    d_T, d_A), 0 <= for k_D, k_Q and k_2, and no sign condition on k_R, d_D, d_2, x, d_T, d_A; Orevkov's relations (11)-(14) with denominators cleared;
     relations (10) and (15) in the more general form (6.1) of paper I that involves d_T; the edge
     formula -d_infinity d_A = d_Lambda - d_T d_2~ d_H; and the disjunction that Orevkov's
     Proclaim 1.3 (c) and negative definiteness give at L2~ for the three positions of the line at
     infinity. Not formalized: all geometry (the compactifications, the shape of the boundary,
     and the derivation of each hypothesis from it, which is the main content of paper I); the
-    identity N = n1 m1 for the topological degree; Orevkov's relations (8) and (9), which are not
-    hypotheses, so that d_2' (which relation (9) fixes to 23) is left undetermined; and the step
+    identity N = n1 m1 for the topological degree; Orevkov's relation (8), which the theorem does
+    not need and does not assume; and the step
     from the enumeration to Corollary 1.3 for N = 9, which rests on cited exclusions of the
     degrees (64, 48). The theorem holds for all integers satisfying the hypotheses; for an
-    Orevkov map paper I proves the hypotheses with d_T = 1. The hypotheses are satisfiable: the
-    library defines the instance seriesIII 1 with these values.
+    Orevkov map paper I proves the hypotheses with d_T = 1. The hypotheses are satisfiable, h9
+    included: PlaneJacobian/Orevkov/Examples.lean defines BoundaryData.seriesIII e he for every
+    integer e >= 1 (the data S(e) of paper II), which for e = 1 has the values of the conclusion,
+    and proves relation (9) for it (BoundaryData.seriesIII_rel9).
   sorry_count: 0
   sorry_in_definitions: 0
   # No axiom is declared. The schema asks for every axiom used, standard ones included: the
@@ -110,7 +120,7 @@ automation:
         or extra axiom remained. The numerical checks are in the author's research repository and
         are not part of this repository.
       cost:
-        wall_time: "about five days (2026-12-04 to 2026-12-08), alongside the writing of paper I"
+        wall_time: "about five days (2026-12-04 to 2026-12-08), alongside the writing of paper I; the hypothesis h9 of the compared theorem was added on 2026-12-09"
         spend_usd: "subscription-based"
         hardware: "cloud models; builds on a local machine"
       prompting_notes: "n/a"
@@ -126,11 +136,12 @@ automation:
 fidelity:
   divergences: >-
     The compared theorem is not literally Orevkov's statement about the solutions of (8)-(15).
-    Its hypotheses omit (8) and (9) and part of the positivity, state (10) and (15) in a form
-    with the determinant d_T (which the theorem shows to be 1), and add two hypotheses from paper
-    I (the edge formula for d_A and the disjunction from Proclaim 1.3 (c)) that are not in
-    Orevkov's system. Its conclusion includes d_T = 1 and d_A = -1, and omits d_2' = 23, which
-    needs (9). Paper I proves that the numerical data of an Orevkov map satisfy all hypotheses,
+    Its hypotheses omit (8) and part of the positivity, state (10) and (15) in a form with the
+    determinant d_T (which the theorem shows to be 1), and add two hypotheses from paper I (the
+    edge formula for d_A and the disjunction from Proclaim 1.3 (c)) that are not in Orevkov's
+    system. Relation (9) is a hypothesis of the theorem, not a field of BoundaryData, because the
+    library's other theorems about BoundaryData do not use it. Its conclusion includes d_T = 1
+    and d_A = -1, which are not data of Orevkov's system. Paper I proves that the numerical data of an Orevkov map satisfy all hypotheses,
     so the theorem gives the enumeration that paper I uses; the converse (that every solution of
     Orevkov's system with N <= 9 is a BoundaryData) is not claimed. In Lean, x denotes
     -d_infinity, and names such as tdD stand for d~_D.
@@ -144,7 +155,10 @@ review:
     (including BoundaryData and eq_seriesIII_one) agree with the paper, that their axioms are
     propext, Classical.choice and Quot.sound, and, with their own script, that the relations have
     no solution with N < 9 and one with N = 9. They did not read the Lean proofs, which lake
-    build and Comparator check. No human expert review of the formalization has been performed.
+    build and Comparator check. The compared theorem eq_S1_of_degree_le_nine, which adds the
+    hypothesis h9 (relation (9)) and the conclusion d_2' = 23 to eq_seriesIII_one, was written
+    after these readings and has not been read by them; Comparator checks it. No human expert
+    review of the formalization has been performed.
 
 alignment:
   namespace: "PlaneJacobian.Orevkov"
@@ -156,7 +170,7 @@ alignment:
       note: >-
         The Solution proves it by PlaneJacobian.Orevkov.BoundaryData.eq_seriesIII_one in the
         module PlaneJacobian.Orevkov.Examples, which paper I's appendix names for this
-        enumeration. The data d_2' is not determined (relation (9) is not a hypothesis).
+        enumeration, and computes d_2' = 23 from relation (9), the hypothesis h9.
     - source: "Paper I, Definition 5.17, Proposition 6.1, Lemma 6.2 and Appendix A: the numerical data and the hypotheses"
       lean: "PlaneJacobian.Orevkov.BoundaryData"
       module: "Challenge (repeated from PlaneJacobian.Orevkov.LinePosition)"

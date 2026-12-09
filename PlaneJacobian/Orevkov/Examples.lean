@@ -19,8 +19,8 @@ hypotheses are satisfiable, by the data that papers II and III treat:
 It also proves consequences of the relations that paper I uses: the degree formulas of
 Proposition 8.2 of paper I, written without division; the inequalities of Lemma 6.2 of paper I
 that `LinePosition` does not contain; and the enumeration behind Corollary 1.3 of paper I (the
-topological degree), proved in Section 9 there: the only data with `m₁ n₁ ≤ 9` are those of `𝔖(1)`
-(equation (9.1) there). The
+topological degree), proved in Section 9 there: the data with `m₁ n₁ ≤ 9` agree with `𝔖(1)`
+(equation (9.1) there) in every field except `d₂'`, which relation (9) then fixes to `23`. The
 topological degree of a map of the class is `N = n₁ m₁`, since exactly one curve lies over `L₁`.
 
 Relation (9), `d₂' = d_R d_D d₂ - d_Q`, is not a field of `BoundaryData`; for the examples it is
