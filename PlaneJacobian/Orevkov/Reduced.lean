@@ -275,8 +275,8 @@ theorem weights (hdet : t.det = -1) (hT : Forest.det t.branchL₁ = 1) :
     rw [td₁₀, dA₀]
     linear_combination -h
 
-/-- Item (a) of `thm:pencil-one` in paper IV: under `(N1)` (in the form `x d̃_Q = d_Λ d̃_D d̃₂ - 1`
-of the relation (Or10)) and `(N2)` (`x < d̃_D`), `q_A = x` and `L̃₁` is a `(-1)`-curve. The proof
+/-- Item (a) of `thm:pencil-one` in paper IV: under `(1a)` (in the form `x d̃_Q = d_Λ d̃_D d̃₂ - 1`
+of the relation (Or10)) and `(1b)` (`x < d̃_D`), `q_A = x` and `L̃₁` is a `(-1)`-curve. The proof
 needs only the branch `B`, `L̃₁`, `A` of determinant `1`, not the determinant of the whole tree. -/
 theorem qA_eq_and_b₁_eq_one (hT : Forest.det t.branchL₁ = 1)
     (hA : ∀ b ∈ t.A, 2 ≤ b) (hB : ∀ b ∈ t.B, 2 ≤ b) (hC : ∀ b ∈ t.C, 2 ≤ b)

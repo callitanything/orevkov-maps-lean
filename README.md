@@ -1,17 +1,19 @@
 # Lean formalization for "Orevkov maps"
 
-This repository contains the Lean 4 files that accompany the paper
+This repository contains the Lean 4 files and the Python scripts that accompany the papers
 
 - R. Adachi, *Orevkov maps: the boundary of a possible counterexample to the plane Jacobian
   conjecture*, Hexagon preprint hexagon:2612.00809
-  (<https://hexagonmath.org/2612.00809v2>; paper I below).
+  (<https://hexagonmath.org/2612.00809v2>; paper I below);
+- R. Adachi, *An elliptic obstruction for Orevkov maps with the data 𝔖(e), e ≡ 1 (mod 3)*
+  (paper II below; submitted to Hexagon).
 
-The appendix of the paper ("Formalization") lists which statements of the paper are proved here,
-with the names of the Lean theorems. The geometric facts that the proofs use are stated as the
+The appendix of each paper lists which statements of the paper are proved here, with the names
+of the Lean theorems, and which scripts check which identities. The geometric facts that the proofs use are stated as the
 hypotheses of structures (`BoundaryData`, `LeafData`, `ShapeData`, `OrevkovData`); the appendix
 says which statement of the paper gives each hypothesis.
 
-## The statement checked by Comparator
+## The statement checked by Comparator (paper I)
 
 `Challenge.lean` states one theorem, `PlaneJacobian.Orevkov.BoundaryData.eq_S1_of_degree_le_nine`,
 and `Solution.lean` proves it from `BoundaryData.eq_seriesIII_one` in
@@ -59,16 +61,27 @@ lake build
 ./scripts/verify-comparator.sh   # needs Linux and bubblewrap
 ```
 
+The scripts of paper II need Python 3.12 or later and SymPy 1.14 or later. Run them from the
+root of the repository, for instance `python scripts/plane_model.py`; each prints its checks and
+exits with a non-zero status if one fails.
+
 The files contain no `sorry` other than the statement in `Challenge.lean`, and declare no axioms.
 The theorems listed in the paper depend only on the axioms `propext`, `Classical.choice` and
 `Quot.sound` (check with `#print axioms`).
 
 ## Files
 
-`PlaneJacobian/Orevkov/`: `Chain`, `Forest`, `ForestMatrix`, `Dual` (determinants of weighted
-trees), `Reduced`, `Proclaim`, `Shape`, `Relations`, `LinePosition` and `Examples` (the numerical
-data of Orevkov maps and their relations). Comments in the files refer to statements of the paper
-by their LaTeX labels. `Challenge.lean`, `Solution.lean`, `comparator.json` and
+Paper I, in `PlaneJacobian/Orevkov/`: `Chain`, `Forest`, `ForestMatrix`, `Dual` (determinants of
+weighted trees), `Reduced`, `Proclaim`, `Shape`, `Relations`, `LinePosition` and `Examples` (the
+numerical data of Orevkov maps and their relations). Comments in these files, except `Examples`,
+refer to statements of the papers by their LaTeX labels.
+
+Paper II, in `PlaneJacobian/Orevkov/`: `EllipticPeriod`, `EllipticResidues`, `EllipticForms` and
+`EllipticNormalForm` (the residues and the normal form of Section 6), `SeriesBoundary` (the
+contraction of the boundary in Section 3), and `Examples` (the data 𝔖(e)); in `scripts/`:
+`boundary_graph_general_e.py`, `plane_model.py` and `critical_curve_normal_form.py`, with the
+modules of `scripts/` that they import. Comments in these files refer to statements of the papers
+by their numbers. `Challenge.lean`, `Solution.lean`, `comparator.json` and
 `formalization.yaml` are the submission to the Palomar registry; `scripts/verify-comparator.sh` is
 copied from the Palomar template.
 

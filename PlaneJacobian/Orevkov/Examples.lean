@@ -9,20 +9,18 @@ The structure `BoundaryData` (in `PlaneJacobian.Orevkov.LinePosition`) bundles t
 map of Orevkov's class with the relations that the boundary gives. This file shows that the
 hypotheses are satisfiable, by the data that papers II and III treat:
 
-* `BoundaryData.seriesIII e`: the data `𝔖(e)` of topological degree `9e` (`def:series` in
-  paper II, `paper/orevkov-elliptic/series.tex`), for every `e ≥ 1`;
+* `BoundaryData.seriesIII e`: the data `𝔖(e)` of topological degree `9e` (Definition 3.1 of
+  paper II), for every `e ≥ 1`;
 * `BoundaryData.cusps21`, `cusps16`, `cusps22`: the three data of the theorem on local models
-  (`cor:cusps` in paper III, `paper/orevkov-local/orevkov.tex`), with
+  in paper III, with
   `(N, n, d_H; d_R, d_D, d₂', d₂)` equal to `(21, 5, 2; 3, 2, 7, 4)`, `(16, 5, 3; 2, 3, 5, 3)`,
   `(22, 10, 1; 2, 3, 3, 2)`.
 
 It also proves consequences of the relations that paper I uses: the degree formulas of
-`prop:degrees` in paper I (`paper/orevkov-boundary/line.tex`), written without division; the
-inequalities of `lem:positive` in paper I (`paper/orevkov-boundary/relations.tex`) that
-`LinePosition` does not contain; and the enumeration behind the corollary on the topological
-degree (`cor:degree` in paper I, `paper/orevkov-boundary/intro.tex`, proved in
-`paper/orevkov-boundary/degree.tex`): the only data with `m₁ n₁ ≤ 9` are those of `𝔖(1)`
-(`eq:S1` in the same file). The
+Proposition 8.2 of paper I, written without division; the inequalities of Lemma 6.2 of paper I
+that `LinePosition` does not contain; and the enumeration behind Corollary 1.3 of paper I (the
+topological degree), proved in Section 9 there: the only data with `m₁ n₁ ≤ 9` are those of `𝔖(1)`
+(equation (9.1) there). The
 topological degree of a map of the class is `N = n₁ m₁`, since exactly one curve lies over `L₁`.
 
 Relation (9), `d₂' = d_R d_D d₂ - d_Q`, is not a field of `BoundaryData`; for the examples it is
@@ -37,7 +35,7 @@ namespace PlaneJacobian.Orevkov
 
 namespace BoundaryData
 
-/-- The data `𝔖(e)` of `def:series` in paper II: `N = 9e`, `n = 2`, `m = 1`, `d_H = 1`, `x = 3`,
+/-- The data `𝔖(e)` of Definition 3.1 of paper II: `N = 9e`, `n = 2`, `m = 1`, `d_H = 1`, `x = 3`,
 `d_R = 3`, `d_D = 4e`, `d₂ = 3e + 1`, `d_Q = (4e + 1)(3e + 2)`, `d₂' = 24e² + e - 2`, `d_T = 1`,
 `d_A = -e`. -/
 def seriesIII (e : ℤ) (he : 1 ≤ e) : BoundaryData where
@@ -120,8 +118,8 @@ theorem seriesIII_rel9 (e : ℤ) (he : 1 ≤ e) :
 theorem seriesIII_kappa (e : ℤ) (he : 1 ≤ e) : (seriesIII e he).kappa = -(2 * e + 1) := by
   simp only [kappa, seriesIII]; ring
 
-/-- The condition `3 ∤ e` of `def:series` in paper II is `gcd(d_R, d_D) = 1`, and `gcd(d₂, d₂') = 1`
-always. -/
+/-- The condition `3 ∤ e` of Definition 3.1 of paper II is `gcd(d_R, d_D) = 1`, and
+`gcd(d₂, d₂') = 1` always. -/
 theorem seriesIII_coprime (e : ℤ) (he : 1 ≤ e) :
     (IsCoprime (seriesIII e he).dR (seriesIII e he).dD ↔ ¬ (3 : ℤ) ∣ e) ∧
       IsCoprime (seriesIII e he).d₂ (seriesIII e he).d₂' := by
@@ -136,7 +134,7 @@ theorem seriesIII_coprime (e : ℤ) (he : 1 ≤ e) :
     · have he' : e = 3 * (e / 3) + 2 := by omega
       exact ⟨4 * (e / 3) + 3, -1, by linear_combination -4 * he'⟩
 
-/-- The datum `(21, 5, 2; 3, 2, 7, 4)` of `cor:cusps` in paper III. -/
+/-- The datum `(21, 5, 2; 3, 2, 7, 4)` of the corollary on local models in paper III. -/
 def cusps21 : BoundaryData where
   n := 5
   m := 1
@@ -207,7 +205,7 @@ def cusps21 : BoundaryData where
   rel_dA := by norm_num
   proclaim := by norm_num
 
-/-- The datum `(16, 5, 3; 2, 3, 5, 3)` of `cor:cusps` in paper III. -/
+/-- The datum `(16, 5, 3; 2, 3, 5, 3)` of the corollary on local models in paper III. -/
 def cusps16 : BoundaryData where
   n := 5
   m := 1
@@ -278,7 +276,7 @@ def cusps16 : BoundaryData where
   rel_dA := by norm_num
   proclaim := by norm_num
 
-/-- The datum `(22, 10, 1; 2, 3, 3, 2)` of `cor:cusps` in paper III. -/
+/-- The datum `(22, 10, 1; 2, 3, 3, 2)` of the corollary on local models in paper III. -/
 def cusps22 : BoundaryData where
   n := 10
   m := 1
@@ -349,9 +347,8 @@ def cusps22 : BoundaryData where
   rel_dA := by norm_num
   proclaim := by norm_num
 
-/-- The values of the three data of `cor:cusps` in paper III: `(N, n, d_H; d_R, d_D, d₂', d₂)` with
-`N = n₁ m₁`,
-and relation (9). -/
+/-- The values of the three data of the corollary on local models in paper III:
+`(N, n, d_H; d_R, d_D, d₂', d₂)` with `N = n₁ m₁`, and relation (9). -/
 theorem cusps_values :
     (cusps21.n₁ * cusps21.m₁, cusps21.n, cusps21.dH, cusps21.dR, cusps21.dD, cusps21.d₂',
         cusps21.d₂) = (21, 5, 2, 3, 2, 7, 4) ∧
@@ -373,7 +370,7 @@ theorem two_mul_ιD_le_kR : 2 * d.ιD ≤ d.kR := by
   rw [← d.x_mul, d.x_eq]
   nlinarith [mul_le_mul_of_nonneg_left hmd d.ιD_pos.le]
 
-/-- `lem:positive`: `k₂ ≥ 1`. -/
+/-- Lemma 6.2 of paper I: `k₂ ≥ 1`. -/
 theorem one_le_k₂ : 1 ≤ d.k₂ := by
   by_contra hlt
   have h0 : d.k₂ = 0 := by have := d.k₂_nonneg; omega
@@ -393,11 +390,11 @@ theorem one_le_k₂ : 1 ≤ d.k₂ := by
   rw [h3] at h2
   nlinarith
 
-/-- `lem:positive`: `x ≥ 2`. -/
+/-- Lemma 6.2 of paper I: `x ≥ 2`. -/
 theorem two_le_x : 2 ≤ d.x := by
   have := d.dH_pos; have := d.n_pos; rw [d.x_eq]; omega
 
-/-- `lem:positive`: `k_Q ≥ 1`. -/
+/-- Lemma 6.2 of paper I: `k_Q ≥ 1`. -/
 theorem one_le_kQ : 1 ≤ d.kQ := by
   by_contra h
   have h0 : d.kQ = 0 := by have := d.kQ_nonneg; omega
@@ -412,7 +409,7 @@ theorem one_le_kQ : 1 ≤ d.kQ := by
   have : d.kR ≤ d.ιD := by rw [hd]; nlinarith [d.kR_pos]
   linarith [d.ιD_pos]
 
-/-- `lem:positive`: `d_R ≥ 2`. -/
+/-- Lemma 6.2 of paper I: `d_R ≥ 2`. -/
 theorem two_le_dR : 2 ≤ d.dR := by
   by_contra h
   have h1 : d.dR = 1 := by have := d.dR_pos; omega
@@ -422,7 +419,7 @@ theorem two_le_dR : 2 ≤ d.dR := by
   have := d.kQ_nonneg
   omega
 
-/-- `lem:positive`: `d_D ≥ 2`. -/
+/-- Lemma 6.2 of paper I: `d_D ≥ 2`. -/
 theorem two_le_dD : 2 ≤ d.dD := by
   by_contra h
   have h1 : d.dD = 1 := by
@@ -435,14 +432,14 @@ theorem two_le_dD : 2 ≤ d.dD := by
   rw [h1, hιD] at *
   omega
 
-/-- `prop:degrees` in paper I, for `P`: `m d_D d₂ (n + 2 d_H) = k_R d̃_D d̃₂ + m d_H d_D d₂`. -/
+/-- Proposition 8.2 of paper I, for `P`: `m d_D d₂ (n + 2 d_H) = k_R d̃_D d̃₂ + m d_H d_D d₂`. -/
 theorem degP :
     d.m * d.dD * d.d₂ * (d.n + 2 * d.dH) = d.kR * d.tdD * d.td₂ + d.m * d.dH * d.dD * d.d₂ := by
   linear_combination d.m * d.d₂ * (d.n + d.dH) * d.rel11_dD +
     d.m * d.ιD * d.tdD * (d.n + d.dH) * d.rel11_d₂ + d.tdD * d.td₂ * d.x_mul -
     d.tdD * d.td₂ * d.m * d.ιD * d.ι₂ * d.x_eq
 
-/-- `prop:degrees` in paper I, for `Q`:
+/-- Proposition 8.2 of paper I, for `Q`:
 `m d_R d₂ (n + 2 d_H) = k_D d̃_D d̃₂ + d̃₂ + m d_H d_R d₂`. -/
 theorem degQ :
     d.m * d.dR * d.d₂ * (d.n + 2 * d.dH) =
@@ -452,7 +449,7 @@ theorem degQ :
     d.dR * d.td₂ * d.m * d.ιD * d.ι₂ * d.x_eq + d.td₂ * d.rel12_R - d.td₂ * d.rel12_D +
     d.td₂ * d.kD * d.rel11_dD
 
-/-- The enumeration behind `cor:degree` in paper I: if the topological degree `n₁ m₁` is at most
+/-- The enumeration behind Corollary 1.3 of paper I: if the topological degree `n₁ m₁` is at most
 `9`, the data are those of `𝔖(1)` (with `d₂'` not determined, since relation (9) is not a
 field). -/
 theorem eq_seriesIII_one (hN : d.n₁ * d.m₁ ≤ 9) :
