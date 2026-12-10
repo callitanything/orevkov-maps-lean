@@ -10,8 +10,7 @@ A tree of smooth rational curves meeting transversally has an intersection matri
 *determinant*, in the convention of [Orevkov, *Counterexamples to the "Jacobian conjecture at
 infinity"*, §1], is the determinant of minus this matrix. This file treats rooted trees and
 forests in the first-child/next-sibling encoding and defines the determinant by the vertex
-formula (expansion at the root), which is item (a) of the determinant lemma (`lem:det` in paper I,
-`paper/orevkov-boundary/determinants.tex`).
+formula (expansion at the root), which is item (a) of the determinant lemma (Lemma 3.1 of paper I).
 
 For a forest `f` (a list of rooted trees) two integers are defined together:
 

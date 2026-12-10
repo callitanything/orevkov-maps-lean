@@ -11,8 +11,7 @@ public import PlaneJacobian.Orevkov.Forest
 `Forest.det` is defined in `PlaneJacobian.Orevkov.Forest` by the vertex formula. This file defines
 minus the intersection matrix of the forest of curves, `Forest.mat`, and proves that its
 determinant is `Forest.det`. Together with `Forest.det_cons` this is the vertex formula for
-matrices, item (a) of the determinant lemma (`lem:det` in paper I,
-`paper/orevkov-boundary/determinants.tex`).
+matrices, item (a) of the determinant lemma (Lemma 3.1 of paper I).
 
 The vertices of a forest are indexed by a type defined by recursion: the vertices of
 `cons b ch sib` are the root of the first tree, the vertices of `ch` and the vertices of `sib`.

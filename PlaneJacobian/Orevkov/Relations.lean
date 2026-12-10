@@ -16,10 +16,9 @@ public import Mathlib.Tactic.Ring
 A map of the class of [Orevkov, *Counterexamples to the "Jacobian conjecture at infinity"*,
 Proc. Steklov Inst. Math. 235 (2001), §2.4] carries integers that satisfy the relations (8)–(15)
 of that paper. This file takes the relations (10)–(15) as the hypotheses of a structure and proves
-the arithmetic consequences that paper I (`paper/orevkov-boundary.tex`) and paper IV
-(`paper/boundary-pencil.tex`) use; the relations (8) and (9) are not needed. Nothing here is
-geometry: the statements are about integers only, and the geometric input is exactly the list of
-fields of `OrevkovData` and `Weights`.
+the arithmetic consequences that paper I and paper IV use; the relations (8) and (9) are not
+needed. Nothing here is geometry: the statements are about integers only, and the geometric input
+is exactly the list of fields of `OrevkovData` and `Weights`.
 
 The relations are written with denominators cleared. Relation (15) is taken in the form that the
 tree gives before the weight `d_T` at `L̃₂` towards `L̃₁` is known to be `1`; the consequence of
@@ -44,10 +43,9 @@ Proclaim 1.3 (c) of the same paper (if `d̃₂ ≥ 2` then `d_T = 1`) is the fie
 namespace PlaneJacobian.Orevkov
 
 /-- The numerical data of a map of Orevkov's class, with the relations (10)–(15) of
-[Orevkov2001] as hypotheses. Names follow `def:data` in paper I
-(`paper/orevkov-boundary/setting.tex`): `tdD` is `d̃_D`, `td₁'` is `d̃₁'`, `ιQ` is `ι_Q`, `kR` is
-`k_R`, `dH` is `d_H`, and so on. The field `x` is Orevkov's `x = -det L̂_∞`; the papers write it as
-`-d_∞`, where `d_∞ = det L̂_∞`. -/
+[Orevkov2001] as hypotheses. Names follow Definition 5.17 in paper I: `tdD` is `d̃_D`, `td₁'` is
+`d̃₁'`, `ιQ` is `ι_Q`, `kR` is `k_R`, `dH` is `d_H`, and so on. The field `x` is Orevkov's
+`x = -det L̂_∞`; the papers write it as `-d_∞`, where `d_∞ = det L̂_∞`. -/
 structure OrevkovData where
   n : ℤ
   m : ℤ

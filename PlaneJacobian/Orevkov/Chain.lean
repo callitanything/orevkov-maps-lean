@@ -15,11 +15,10 @@ the determinant of minus this matrix. It is the continuant of `b₁, …, bᵣ`;
 the recurrence (`chainDet`) and shown to be the determinant of the matrix (`det_chainMatrix`).
 
 The file proves the facts about chains that the papers use: the items of the determinant lemma
-(`lem:det` in paper I, `paper/orevkov-boundary/determinants.tex`) for chains, namely the splitting
-formula at an edge, the invariance under blow-ups, and the inequalities and the uniqueness for
-chains with all `bᵢ ≥ 2`; the invariance under reversal; and the recurrence for the multiplicities
-of the pull-back of a curve through the end (`lem:multiplicity` in paper IV,
-`paper/boundary-pencil/recap.tex`).
+(Lemma 3.1 of paper I) for chains, namely the splitting formula at an edge, the invariance under
+blow-ups, and the inequalities and the uniqueness for chains with all `bᵢ ≥ 2`; the invariance
+under reversal; and the recurrence for the multiplicities of the pull-back of a curve through the
+end (Lemma 2.2 of paper IV).
 
 ## Main definitions
 

@@ -7,8 +7,8 @@ public import PlaneJacobian.Orevkov.Forest
 
 Let `σ : X̃ → ℙ²` be a composition of blow-ups at points of a line `l` and at points infinitely
 near to it, `L̃ = σ⁻¹(l)`, and `l̃` the proper transform of `l`. Orevkov's Proclaim 1.3
-[Orevkov, *Counterexamples to the "Jacobian conjecture at infinity"*, §1.2] (`prop:O-proclaim` in
-paper I, `paper/orevkov-boundary/determinants.tex`) says:
+[Orevkov, *Counterexamples to the "Jacobian conjecture at infinity"*, §1.2] (Proposition 3.5 of
+paper I) says:
 
 * (a) `det L̃ = -1`;
 * (b) every branch of `L̃` at `l̃` has determinant `1`;

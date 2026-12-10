@@ -7,8 +7,8 @@ public import PlaneJacobian.Orevkov.Forest
 
 Let `Γ` be a tree of curves and `u`, `v` two of its components. Let `ℓ(u, v)` be the product of
 the determinants of the connected components of what remains of `Γ` after removing the vertices
-of the path from `u` to `v`. The proof of the lemma on dual coefficients (`lem:dual` in paper I,
-`paper/orevkov-boundary/determinants.tex`) shows that for every component `w`
+of the path from `u` to `v`. The proof of the lemma on dual coefficients (Lemma 3.2 of paper I)
+shows that for every component `w`
 
   `∑_v ℓ(u, v) (v · w) = -det Γ` if `w = u`, and `= 0` otherwise.
 

@@ -15,35 +15,34 @@ public import Mathlib.Tactic.Ring
 /-!
 # The arithmetic of the shape of the boundary, for arbitrary twigs
 
-Section 5 of paper I (`paper/orevkov-boundary/shape.tex`) determines the determinants of the
-twigs of the boundary of an Orevkov map. The boundary `L̂` of the minimal compactification has
-two curves `L̃₁`, `L̃₂` mapped onto the components `L₁`, `L₂` of the boundary of the range. Twigs
-(branches that are linear chains) are attached to `L̃₁` at the points over `p_R` and `p_D`, and to
-`L̃₂` at the points over `q₂`. This file proves the arithmetic of that section for arbitrary
-determinants of the twigs:
+Section 5 of paper I determines the determinants of the twigs of the boundary of an Orevkov map.
+The boundary `L̂` of the minimal compactification has two curves `L̃₁`, `L̃₂` mapped onto the
+components `L₁`, `L₂` of the boundary of the range. Twigs (branches that are linear chains) are
+attached to `L̃₁` at the points over `p_R` and `p_D`, and to `L̃₂` at the points over `q₂`. This
+file proves the arithmetic of that section for arbitrary determinants of the twigs:
 
-* `lem:count` (b)–(d): the closed forms of the numbers `𝔲`, `𝔴` and the values of `𝔲`, `𝔴`,
+* Lemma 5.13 (b)–(d): the closed forms of the numbers `𝔲`, `𝔴` and the values of `𝔲`, `𝔴`,
   `Π₁`, `Π₂`, `𝔠` when at most one or two twigs have determinant different from `1`;
-* the relations `eq:g8`, `eq:g9` of `lem:general`, which are algebraic consequences of the others;
-* `prop:line-branch`: the proper transform `l̃` of the line at infinity of any polynomial
+* the relations (5.8), (5.9) of Lemma 5.14, which are algebraic consequences of the others;
+* Proposition 5.15: the proper transform `l̃` of the line at infinity of any polynomial
   coordinates lies in the branch at `L̃₂` that contains the dicritical curve `D̃`;
-* `cor:leaves`: at most one twig at `L̃₁` and exactly one twig at `L̃₂` have determinant different
+* Corollary 5.16: at most one twig at `L̃₁` and exactly one twig at `L̃₂` have determinant different
   from `1`, and the branch at `L̃₂` that contains `L̃₁` has determinant `d_T = 1`.
 
 ## The hypotheses
 
 `LeafData` holds the ramification data at `L̃₁` and `L̃₂`: the determinants of the twigs are
-`d_R / ι`, `d_D / ι` and `d₂ / ι` for the ramification indices `ι` (`lem:canonical` in paper I), and
-the indices over one point add up to the degree. The field `count₁`, `count₂` is `lem:count` (a),
+`d_R / ι`, `d_D / ι` and `d₂ / ι` for the ramification indices `ι` (Lemma 5.11 of paper I), and
+the indices over one point add up to the degree. The field `count₁`, `count₂` is Lemma 5.13 (a),
 which comes from the Riemann–Hurwitz formula.
 
-`ShapeData` adds the other numbers of `subsec:shape-notation` and the relations `eq:g1`–`eq:g5`
-and `eq:g7` of `lem:general`, with the denominators cleared, together with `gcd(d_R, d_D) = 1`
-(`eq:coprime`), `ι_Q ≤ m₁` (`lem:canonical`), `n₁ ι_Q = n₂ m₂` (`lem:canonical`) and `d_H > 0`
-(`lem:a-positive`). The relation `eq:g6` is not a field: no proof below uses it. The number `κ` is
-the one of `setting.tex`, `κ = d_Q - d₂ (d_R + d_D)`.
+`ShapeData` adds the other numbers of Section 5.4 and the relations (5.1)–(5.5) and (5.7) of
+Lemma 5.14, with the denominators cleared, together with `gcd(d_R, d_D) = 1` (equation (2.2)),
+`ι_Q ≤ m₁` (Lemma 5.11), `n₁ ι_Q = n₂ m₂` (Lemma 5.11) and `d_H > 0` (Lemma 5.1). The relation
+(5.6) is not a field: no proof below uses it. The number `κ` is the one of Section 2.2 of paper I,
+`κ = d_Q - d₂ (d_R + d_D)`.
 
-The position of `l̃` enters only through `lem:common` (d), (e) of paper I, applied at `L̃₁` and at
+The position of `l̃` enters only through Lemma 3.9 (d), (e) of paper I, applied at `L̃₁` and at
 `L̃₂`: at a vertex other than `l̃`, the branches that do not contain `l̃` have positive
 determinants, and at most one of them has determinant different from `1`; at the vertex `l̃` all
 branches have determinant `1`. The theorems take these as hypotheses on the lists `branches₁` and
@@ -54,12 +53,12 @@ branch of exceptional curves over a point of `L̃ᵢ`). The twigs at `L̃₁` ov
 
 ## Main results
 
-* `LeafData.fu_eq`, `LeafData.fw_eq`: `lem:count` (b).
-* `LeafData.fu_eq_one`, `LeafData.fu_nonpos`, `LeafData.fu_of_two`: `lem:count` (c).
-* `LeafData.fw_of_none`, `LeafData.fw_of_one`: `lem:count` (d).
-* `ShapeData.g8`, `ShapeData.g9`: `eq:g8` and `eq:g9`.
-* `ShapeData.line_branch`: `prop:line-branch`.
-* `ShapeData.leaves`: `cor:leaves`.
+* `LeafData.fu_eq`, `LeafData.fw_eq`: Lemma 5.13 (b).
+* `LeafData.fu_eq_one`, `LeafData.fu_nonpos`, `LeafData.fu_of_two`: Lemma 5.13 (c).
+* `LeafData.fw_of_none`, `LeafData.fw_of_one`: Lemma 5.13 (d).
+* `ShapeData.g8`, `ShapeData.g9`: (5.8) and (5.9).
+* `ShapeData.line_branch`: Proposition 5.15.
+* `ShapeData.leaves`: Corollary 5.16.
 * `ShapeData.seriesIII`, `ShapeData.seriesIII_leaves`: the data `𝔖(e)` of paper II with
   `3 ∤ e` satisfy the hypotheses, including those of `ShapeData.leaves`.
 
@@ -71,7 +70,7 @@ The statements were checked numerically before they were proved.
 namespace PlaneJacobian.Orevkov
 
 /-- The ramification data at `L̃₁` and `L̃₂` and the determinants of the twigs there
-(`subsec:shape-notation` in paper I). -/
+(Section 5.4 of paper I). -/
 structure LeafData where
   dR : ℕ
   dD : ℕ
@@ -103,9 +102,9 @@ structure LeafData where
   sum_tdLeavesD : (tdLeavesD.map (dD / ·)).sum = m₁
   /-- The ramification indices `ι_z = d₂ / d̃_z` (`z ∈ I_2`) add up to `m₂`. -/
   sum_tdLeaves₂ : (tdLeaves₂.map (d₂ / ·)).sum = m₂
-  /-- `lem:count` (a): `|I_R| + |I_D| = ι_Q + 1`. -/
+  /-- Lemma 5.13 (a): `|I_R| + |I_D| = ι_Q + 1`. -/
   count₁ : tdLeavesR.length + tdLeavesD.length = ιQ + 1
-  /-- `lem:count` (a): `|I_2| = ι_Λ`. -/
+  /-- Lemma 5.13 (a): `|I_2| = ι_Λ`. -/
   count₂ : tdLeaves₂.length = ιΛ
 
 namespace LeafData
@@ -282,18 +281,18 @@ private lemma sum_lt_countP {l : List ℕ} (hl : ∀ r ∈ l, 0 < r) (h : 0 < l.
       push_cast
       linarith
 
-/-- `lem:count` (b), first formula. -/
+/-- Lemma 5.13 (b), first formula. -/
 theorem fu_eq : L.fu = L.Pi₁ * ((L.m₁ : ℚ) / L.dR + (L.m₁ : ℚ) / L.dD - L.ιQ) := by
   have hc : (L.tdLeavesR.length : ℚ) + L.tdLeavesD.length = L.ιQ + 1 := by exact_mod_cast L.count₁
   rw [fu, sum_one_sub, sum_one_sub, sum_tdLeavesR_inv, sum_tdLeavesD_inv]
   linear_combination (-(L.Pi₁ : ℚ)) * hc
 
-/-- `lem:count` (b), second formula. -/
+/-- Lemma 5.13 (b), second formula. -/
 theorem fw_eq : L.fw = L.Pi₂ * ((L.ιΛ : ℚ) - (L.m₂ : ℚ) / L.d₂) := by
   have hc : (L.tdLeaves₂.length : ℚ) = L.ιΛ := by exact_mod_cast L.count₂
   rw [fw, sum_one_sub, sum_tdLeaves₂_inv, hc]
 
-/-- `lem:count` (c), first sentence. -/
+/-- Lemma 5.13 (c), first sentence. -/
 theorem fu_eq_one (h : (L.tdLeavesR ++ L.tdLeavesD).countP (· ≠ 1) ≤ 1) :
     L.fu = 1 ∧ L.fc ≤ L.ιQ := by
   refine ⟨?_, ?_⟩
@@ -356,7 +355,7 @@ theorem fu_eq_one (h : (L.tdLeavesR ++ L.tdLeavesD).countP (· ≠ 1) ≤ 1) :
     rw [fc, div_le_iff₀ hpos]
     exact_mod_cast key
 
-/-- `lem:count` (c), second sentence. -/
+/-- Lemma 5.13 (c), second sentence. -/
 theorem fu_nonpos (h : 2 ≤ (L.tdLeavesR ++ L.tdLeavesD).countP (· ≠ 1)) : L.fu ≤ 0 := by
   have hS := half_countP_le_sum (fun r hr => L.pos_of_mem hr)
   rw [List.map_append, List.sum_append] at hS
@@ -365,7 +364,7 @@ theorem fu_nonpos (h : 2 ≤ (L.tdLeavesR ++ L.tdLeavesD).countP (· ≠ 1)) : L
   rw [fu, sub_sub]
   exact mul_nonpos_of_nonneg_of_nonpos hP (by linarith)
 
-/-- `lem:count` (c), third sentence. -/
+/-- Lemma 5.13 (c), third sentence. -/
 theorem fu_of_two {α α' : ℕ} (h : (L.tdLeavesR ++ L.tdLeavesD).filter (· ≠ 1) = [α, α']) :
     L.Pi₁ = α * α' ∧ L.fu = 1 - ((α : ℚ) - 1) * ((α' : ℚ) - 1) := by
   have hmem : ∀ r ∈ [α, α'], 0 < r := fun r hr =>
@@ -383,14 +382,14 @@ theorem fu_of_two {α α' : ℕ} (h : (L.tdLeavesR ++ L.tdLeavesD).filter (· �
   field_simp
   ring
 
-/-- `lem:count` (d), first sentence. -/
+/-- Lemma 5.13 (d), first sentence. -/
 theorem fw_of_none (h : L.tdLeaves₂.countP (· ≠ 1) = 0) : L.fw = 0 ∧ L.Pi₂ = 1 := by
   have htd₂ := eq_replicate_of_countP h
   refine ⟨?_, ?_⟩
   · rw [fw, htd₂]; simp
   · rw [Pi₂, htd₂]; simp
 
-/-- `lem:count` (d), second sentence. -/
+/-- Lemma 5.13 (d), second sentence. -/
 theorem fw_of_one {b : ℕ} (h : L.tdLeaves₂.filter (· ≠ 1) = [b]) : L.fw = b - 1 ∧ L.Pi₂ = b := by
   have hb : 0 < b :=
     pos_of_dvd L.d₂_pos (L.tdLeaves₂_dvd b (List.mem_of_mem_filter (h ▸ List.mem_singleton_self b)))
@@ -403,8 +402,8 @@ theorem fw_of_one {b : ℕ} (h : L.tdLeaves₂.filter (· ≠ 1) = [b]) : L.fw =
 
 end LeafData
 
-/-- The numbers of `subsec:shape-notation` in paper I and the relations of `lem:general` between
-them that the proofs of `prop:line-branch` and `cor:leaves` use. -/
+/-- The numbers of Section 5.4 of paper I and the relations of Lemma 5.14 between
+them that the proofs of Proposition 5.15 and Corollary 5.16 use. -/
 structure ShapeData where
   leaf : LeafData
   /-- The ramification index of `f̂` along `D̃`. -/
@@ -436,34 +435,34 @@ structure ShapeData where
   n₁_pos : 0 < n₁
   n₂_pos : 0 < n₂
   m_pos : 0 < m
-  /-- `lem:a-positive`. -/
+  /-- Lemma 5.1. -/
   dH_pos : 0 < dH
-  /-- `eq:coprime`. -/
+  /-- Equation (2.2). -/
   coprime : Nat.Coprime leaf.dR leaf.dD
-  /-- `lem:canonical`: `m₁ - ι_Q` is the number of further points of `L̃₁` over `p_Q`. -/
+  /-- Lemma 5.11: `m₁ - ι_Q` is the number of further points of `L̃₁` over `p_Q`. -/
   ιQ_le : leaf.ιQ ≤ leaf.m₁
-  /-- `lem:canonical`: the degree of the toric neighbourhood of `p_Q`, computed at `L̃₁` and at
+  /-- Lemma 5.11: the degree of the toric neighbourhood of `p_Q`, computed at `L̃₁` and at
   `L̃₂`. -/
   main : n₁ * leaf.ιQ = n₂ * leaf.m₂
-  /-- `eq:g1`: `d_Λ = n / ι_Λ`. -/
+  /-- Equation (5.1): `d_Λ = n / ι_Λ`. -/
   g1a : (dΛ : ℚ) * leaf.ιΛ = n
-  /-- `eq:g1`: `d_Λ = n₂ / m`. -/
+  /-- Equation (5.1): `d_Λ = n₂ / m`. -/
   g1b : (dΛ : ℚ) * m = n₂
-  /-- `eq:g1`: `d̃_Q / d_Q = n₁ / m₂`. -/
+  /-- Equation (5.1): `d̃_Q / d_Q = n₁ / m₂`. -/
   g1c : (tdQ : ℚ) * leaf.m₂ = n₁ * dQ
-  /-- `eq:g1`: `d̃_Q / d_Q = n₂ / ι_Q`. -/
+  /-- Equation (5.1): `d̃_Q / d_Q = n₂ / ι_Q`. -/
   g1d : (tdQ : ℚ) * leaf.ιQ = n₂ * dQ
-  /-- `eq:g2`: `d̃₁' = n₁ Π₂ / (m d₂)`. -/
+  /-- Equation (5.2): `d̃₁' = n₁ Π₂ / (m d₂)`. -/
   g2a : (td₁' : ℚ) * (m * leaf.d₂) = n₁ * leaf.Pi₂
-  /-- `eq:g2`: `x = Π₁ Π₂ m₁ / (m d_R d_D d₂)`. -/
+  /-- Equation (5.2): `x = Π₁ Π₂ m₁ / (m d_R d_D d₂)`. -/
   g2b : (x : ℚ) * (m * leaf.dR * leaf.dD * leaf.d₂) = leaf.Pi₁ * leaf.Pi₂ * leaf.m₁
-  /-- `eq:g3`. -/
+  /-- Equation (5.3). -/
   g3 : -(x : ℚ) * tdQ = td₁' * dT - leaf.Pi₁ * leaf.Pi₂ * dΛ
-  /-- `eq:g4`. -/
+  /-- Equation (5.4). -/
   g4 : (n : ℚ) = x - dH * leaf.Pi₂ * leaf.fu + dH * dT * leaf.fw
-  /-- `eq:g5`. -/
+  /-- Equation (5.5). -/
   g5 : (x : ℚ) * dA = dΛ - dT * leaf.Pi₂ * dH
-  /-- `eq:g7`. -/
+  /-- Equation (5.7). -/
   g7 : -((n₁ : ℚ) * (leaf.dR + leaf.dD)) =
     -dDic * leaf.fu + leaf.Pi₁ * dA * leaf.fw - leaf.Pi₁ * leaf.Pi₂
 
@@ -486,22 +485,22 @@ private lemma fc_mul : S.leaf.fc * (S.leaf.dR * S.leaf.dD) = S.leaf.Pi₁ * S.le
   have := S.leaf.dR_pos; have := S.leaf.dD_pos
   rw [LeafData.fc]; field_simp
 
-/-- `lem:count` (b) for `𝔲`, with the denominators cleared. -/
+/-- Lemma 5.13 (b) for `𝔲`, with the denominators cleared. -/
 private lemma fu_mul : S.leaf.fu * (S.leaf.dR * S.leaf.dD) = S.leaf.Pi₁ *
     (S.leaf.m₁ * S.leaf.dD + S.leaf.m₁ * S.leaf.dR - S.leaf.ιQ * S.leaf.dR * S.leaf.dD) := by
   have := S.leaf.dR_pos; have := S.leaf.dD_pos
   rw [LeafData.fu_eq]; field_simp
 
-/-- `lem:count` (b) for `𝔴`, with the denominator cleared. -/
+/-- Lemma 5.13 (b) for `𝔴`, with the denominator cleared. -/
 private lemma fw_mul : S.leaf.fw * S.leaf.d₂ =
     S.leaf.Pi₂ * (S.leaf.ιΛ * S.leaf.d₂ - S.leaf.m₂) := by
   have := S.leaf.d₂_pos
   rw [LeafData.fw_eq]; field_simp
 
-/-- `lem:canonical`, `n₁ ι_Q = n₂ m₂`, in `ℚ`. -/
+/-- Lemma 5.11, `n₁ ι_Q = n₂ m₂`, in `ℚ`. -/
 private lemma main_q : (S.n₁ : ℚ) * S.leaf.ιQ = S.n₂ * S.leaf.m₂ := by exact_mod_cast S.main
 
-/-- `x > 0`, from `eq:g2`. -/
+/-- `x > 0`, from (5.2). -/
 theorem x_pos : 0 < S.x := by
   have h := S.g2b
   have := S.leaf.Pi₁_pos; have := S.leaf.Pi₂_pos; have := S.leaf.m₁_pos
@@ -515,7 +514,7 @@ theorem x_pos : 0 < S.x := by
     linarith
   exact_mod_cast this
 
-/-- `d_Λ ≤ n`, from `eq:g1`. -/
+/-- `d_Λ ≤ n`, from (5.1). -/
 theorem dΛ_le : S.dΛ ≤ S.n := by
   have h1 := S.g1a
   have h2 := S.g1b
@@ -533,7 +532,7 @@ theorem dΛ_le : S.dΛ ≤ S.n := by
   have : (S.dΛ : ℚ) ≤ S.n := by nlinarith
   exact_mod_cast this
 
-/-- `eq:g8`: `m₂ d_T = -d₂ 𝔲 - 𝔠 κ`. -/
+/-- Equation (5.8): `m₂ d_T = -d₂ 𝔲 - 𝔠 κ`. -/
 theorem g8 : (S.leaf.m₂ : ℚ) * S.dT = -(S.leaf.d₂ * S.leaf.fu) - S.leaf.fc * S.κ := by
   have := S.leaf.Pi₂_pos; have := S.leaf.dR_pos; have := S.leaf.dD_pos; have := S.n₂_pos
   have hne : (S.n₂ : ℚ) * S.leaf.Pi₂ * S.leaf.dR * S.leaf.dD ≠ 0 := by positivity
@@ -548,7 +547,7 @@ theorem g8 : (S.leaf.m₂ : ℚ) * S.dT = -(S.leaf.d₂ * S.leaf.fu) - S.leaf.fc
     (S.leaf.dR : ℚ) * S.leaf.dD * S.leaf.ιQ * S.leaf.Pi₁ * S.leaf.Pi₂ * S.leaf.d₂ * S.g1b -
     (S.leaf.dR : ℚ) * S.leaf.dD * S.leaf.ιQ * S.m * S.leaf.d₂ * S.g3
 
-/-- `eq:g9`: if `d_A 𝔴 - Π₂ = -1`, then `𝔠 - n₁ ι_Q = d_H m d₂ Π₂ 𝔲`. -/
+/-- Equation (5.9): if `d_A 𝔴 - Π₂ = -1`, then `𝔠 - n₁ ι_Q = d_H m d₂ Π₂ 𝔲`. -/
 theorem g9 (h : (S.dA : ℚ) * S.leaf.fw - S.leaf.Pi₂ = -1) :
     S.leaf.fc - S.n₁ * S.leaf.ιQ = S.dH * S.m * S.leaf.d₂ * S.leaf.Pi₂ * S.leaf.fu := by
   have h1 : (S.x : ℚ) = S.leaf.Pi₂ * S.n - S.leaf.fw * S.dΛ +
@@ -604,7 +603,7 @@ private lemma two_mul_le_of_dvd {α N : ℕ} (hN : 0 < N) (h : α ∣ N) (hne : 
   · simp at hne
   · nlinarith
 
-/-- The case of two twigs over the same point in the proof of `prop:line-branch`: two divisors
+/-- The case of two twigs over the same point in the proof of Proposition 5.15: two divisors
 `α₀, α₁ ≥ 2` of `N` cannot add up to a positive multiple of `N + K` when `gcd(N, K) = 1`. -/
 private lemma two_dvd_same {N K n₁ α₀ α₁ : ℕ} (hN : 0 < N) (hK : 0 < K)
     (hcop : Nat.Coprime N K) (h0 : α₀ ∣ N) (h1 : α₁ ∣ N) (h0' : 2 ≤ α₀) (h1' : 2 ≤ α₁)
@@ -627,8 +626,8 @@ private lemma two_dvd_same {N K n₁ α₀ α₁ : ℕ} (hN : 0 < N) (hK : 0 < K
   have := two_mul_le_of_dvd hN h1 e1
   omega
 
-/-- The contradiction at the end of the case `𝔲 = 1` of `prop:line-branch` and of the proof of
-`cor:leaves`: `eq:g9` with `𝔲 = 1` gives `𝔠 > n₁ ι_Q ≥ ι_Q`. -/
+/-- The contradiction at the end of the case `𝔲 = 1` of Proposition 5.15 and of the proof of
+Corollary 5.16: (5.9) with `𝔲 = 1` gives `𝔠 > n₁ ι_Q ≥ ι_Q`. -/
 private lemma g9_contra (h : (S.dA : ℚ) * S.leaf.fw - S.leaf.Pi₂ = -1) (hfu : S.leaf.fu = 1)
     (hfc : S.leaf.fc ≤ S.leaf.ιQ) : False := by
   have h9 := S.g9 h
@@ -639,11 +638,11 @@ private lemma g9_contra (h : (S.dA : ℚ) * S.leaf.fw - S.leaf.Pi₂ = -1) (hfu 
     exact_mod_cast Nat.le_mul_of_pos_left _ S.n₁_pos
   linarith
 
-/-- `prop:line-branch`. Let `l̃` lie in the branch of index `i₂` of `branches₂` (index `0`: `B_T`;
+/-- Proposition 5.15. Let `l̃` lie in the branch of index `i₂` of `branches₂` (index `0`: `B_T`;
 index `1`: `B_A`; an index past the end: `l̃ = L̃₂` or a branch of exceptional curves over a point
 of `L̃₂`), and in the branch of index `i₁` of `branches₁` in the same sense. Unless `l̃` lies in
 `B_T`, it lies in the branch at `L̃₁` that contains `L̃₂`, which has index `0` (`hi₁`). The
-hypotheses `hT`, `hA` and `he₂`, `he₁` are `lem:common` (d) and (e). Then `l̃` lies in `B_A`:
+hypotheses `hT`, `hA` and `he₂`, `he₁` are Lemma 3.9 (d) and (e). Then `l̃` lies in `B_A`:
 the index `i₂ ≠ 1` is impossible. -/
 theorem line_branch (i₁ i₂ : ℕ) (hi₂ : i₂ ≠ 1) (hT : i₂ ≠ 0 → 0 < S.dT) (hA : 0 < S.dA)
     (he₂ : (S.branches₂.eraseIdx i₂).countP (· ≠ 1) ≤ 1) (hi₁ : i₂ ≠ 0 → i₁ = 0)
@@ -708,7 +707,7 @@ theorem line_branch (i₁ i₂ : ℕ) (hi₂ : i₂ ≠ 1) (hT : i₂ ≠ 0 → 
       omega
     have h0 := hge α₀ (by simp)
     have h1 := hge α₁ (by simp)
-    -- `eq:g7` gives `α₀ + α₁ = n₁ (d_R + d_D)`.
+    -- Equation (5.7) gives `α₀ + α₁ = n₁ (d_R + d_D)`.
     have hsumq : (α₀ : ℚ) + α₁ = S.n₁ * (S.leaf.dR + S.leaf.dD) := by
       have hMq : (S.dDic : ℚ) = 1 := by exact_mod_cast hM
       have hPq : (S.leaf.Pi₁ : ℚ) = α₀ * α₁ := by exact_mod_cast hP
@@ -824,7 +823,7 @@ theorem line_branch (i₁ i₂ : ℕ) (hi₂ : i₂ ≠ 1) (hT : i₂ ≠ 0 → 
       have h6 : (S.leaf.tdLeaves₂.countP (· ≠ 1) : ℚ) ≤ 1 := by exact_mod_cast hc1
       nlinarith
 
-/-- `cor:leaves`. With `l̃` in `B_A` (by `line_branch`), the hypotheses are `lem:common` (e) at
+/-- Corollary 5.16. With `l̃` in `B_A` (by `line_branch`), the hypotheses are Lemma 3.9 (e) at
 `L̃₂` and at `L̃₁`. -/
 theorem leaves (he₂ : (S.branches₂.eraseIdx 1).countP (· ≠ 1) ≤ 1)
     (he₁ : (S.branches₁.eraseIdx 0).countP (· ≠ 1) ≤ 1) :
@@ -847,7 +846,7 @@ theorem leaves (he₂ : (S.branches₂.eraseIdx 1).countP (· ≠ 1) ≤ 1)
   rw [countP_cons_ne _ hT] at he₂
   omega
 
-/-- The data `𝔖(e)` of `def:series` in paper II, for `3 ∤ e`: `d_R = 3`, `d_D = 4e`,
+/-- The data `𝔖(e)` of Definition 3.1 of paper II, for `3 ∤ e`: `d_R = 3`, `d_D = 4e`,
 `d₂ = 3e + 1`, `m₁ = 9e`, `ι_Q = m₂ = 3e + 2`, `ι_Λ = 2`; `3e` twigs of determinant `1` over
 `p_R`, twigs of determinants `1, 1, 4` over `p_D` and `1, 3e + 1` over `q₂`; `n = 2`,
 `n₁ = n₂ = m = d_H = 1`, `x = 3`, `d̃₁' = d_Λ = d_T = 1`, `d̃_Q = 4e + 1`, `d_Q = (4e + 1)(3e + 2)`,

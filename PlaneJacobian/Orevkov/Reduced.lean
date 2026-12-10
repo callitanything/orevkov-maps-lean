@@ -5,8 +5,8 @@ public import PlaneJacobian.Orevkov.Forest
 /-!
 # The contracted boundary of an Orevkov map
 
-The boundary `∂X̃₀` of the contracted compactification of an Orevkov map (`def:reduced` in paper IV,
-`paper/boundary-pencil/boundary.tex`) is a tree of the shape
+The boundary `∂X̃₀` of the contracted compactification of an Orevkov map
+(Definition 3.3 in paper IV) is a tree of the shape
 
   `A − L̃₁ − B − L̃₂ − Λ − D̃ − H`,  `L̃₂ − C`,
 
@@ -18,12 +18,12 @@ has determinant `1`).
 ## Main results
 
 * `Forest.det_append`, `Forest.treeDet_mul_chainDet`: the determinant of a concatenation of forests,
-  and the edge formula across a chain (item (c) of the determinant lemma, `lem:det` in paper I).
+  and the edge formula across a chain (item (c) of the determinant lemma, Lemma 3.1 in paper I).
 * `Forest.isCoprime_of_treeDet_eq_neg_one`: in a tree of determinant `-1`, the determinant of a
   branch at a vertex is prime to the product of the determinants of the other branches.
-* `ReducedTree.isCoprime`: the coprimality at the three twigs (`thm:coprime` in paper IV).
-* `ReducedTree.weights`: the two relations of `lem:weights` in paper IV that come from the tree.
-* `ReducedTree.qA_eq_and_b₁_eq_one`: item (a) of `thm:pencil-one` in paper IV.
+* `ReducedTree.isCoprime`: the coprimality at the three twigs (Theorem 1.1 in paper IV).
+* `ReducedTree.weights`: the two relations of Lemma 3.4 in paper IV that come from the tree.
+* `ReducedTree.qA_eq_and_b₁_eq_one`: item (a) of Theorem 4.9 in paper IV.
 -/
 
 @[expose] public section
@@ -146,7 +146,7 @@ theorem isCoprime_of_treeDet_append_eq_neg_one {a : ℤ} {f g : Forest}
   rw [treeDet_append] at h
   exact ⟨-treeDet a g, del f, by linear_combination -h⟩
 
-/-- The edge formula across a chain (item (c) of `lem:det` in paper I). The tree has the root `u`
+/-- The edge formula across a chain (item (c) of Lemma 3.1 in paper I). The tree has the root `u`
 of self-intersection `-a`, whose branches are the tree `chainTo l b g` (the chain `l` from `u` to a
 vertex `v` of self-intersection `-b`, with the further branches `g` at `v`) and the trees of `f`.
 Let `Γ_s ∋ u` and `Γ_t ∋ v` be the two parts of the tree obtained by removing the chain `Λ`. Then
@@ -242,7 +242,7 @@ theorem det_eq_at_D :
 theorem det_branchL₁ : Forest.det t.branchL₁ = chainDet (t.B ++ t.b₁ :: t.A) := by
   rw [branchL₁, chainTo_ofChain, det_ofChain]
 
-/-- The coprimality at the twigs `A`, `C`, `H` (`thm:coprime` in paper IV, before the relations
+/-- The coprimality at the twigs `A`, `C`, `H` (Theorem 1.1 in paper IV, before the relations
 are used): `gcd(d̃_D, d̃₁⁰) = gcd(d̃₂, d_A⁰) = gcd(d_H, x) = 1`. -/
 theorem isCoprime (hdet : t.det = -1) :
     IsCoprime (chainDet t.A) t.td₁₀ ∧ IsCoprime (chainDet t.C) t.dA₀ ∧
@@ -259,7 +259,7 @@ theorem isCoprime (hdet : t.det = -1) :
     rw [x]
     exact h.symm.neg_right
 
-/-- The relations of `lem:weights` in paper IV that come from the tree:
+/-- The relations of Lemma 3.4 in paper IV that come from the tree:
 `x d_A⁰ = d_Λ - d_H d̃₂` and `d̃₁⁰ = d̃_D d̃₂ d_A⁰ - d̃_Q`, with `d_Λ = det Λ`, `d_H = det H`,
 `d̃_D = det A`, `d̃₂ = det C`, `d̃_Q = det B`. -/
 theorem weights (hdet : t.det = -1) (hT : Forest.det t.branchL₁ = 1) :
@@ -275,7 +275,7 @@ theorem weights (hdet : t.det = -1) (hT : Forest.det t.branchL₁ = 1) :
     rw [td₁₀, dA₀]
     linear_combination -h
 
-/-- Item (a) of `thm:pencil-one` in paper IV: under `(1a)` (in the form `x d̃_Q = d_Λ d̃_D d̃₂ - 1`
+/-- Item (a) of Theorem 4.9 in paper IV: under `(1a)` (in the form `x d̃_Q = d_Λ d̃_D d̃₂ - 1`
 of the relation (Or10)) and `(1b)` (`x < d̃_D`), `q_A = x` and `L̃₁` is a `(-1)`-curve. The proof
 needs only the branch `B`, `L̃₁`, `A` of determinant `1`, not the determinant of the whole tree. -/
 theorem qA_eq_and_b₁_eq_one (hT : Forest.det t.branchL₁ = 1)

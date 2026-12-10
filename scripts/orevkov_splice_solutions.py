@@ -17,7 +17,7 @@ infinity. Notation as in the paper (tD = D-tilde, S1 = S-tilde_1^infinity, and s
     (16)  deg P = k0 tD1 tD2 + a D1 D2,   deg Q = k1 tD1 tD2 + tD2 + a R1 D2
 
 with all quantities positive integers and R1, R2 > 1. Paper I (R. Adachi, "Orevkov maps: the
-boundary of a possible counterexample to the plane Jacobian conjecture") proves (8)-(15) as its
+boundary of a possible counterexample to the plane Jacobian conjecture", hexagon:2612.00809) proves (8)-(15) as its
 relations (Or8)-(Or15) and gives the papers' names of these numbers in its Table 3 (R1 = d_R,
 D1 = d_D, D2 = d_2, Q2 = d_Q, d1 = iota_D, a = d_H, x = -d_inf, ...). The topological degree is
 N = m1 n1. Orevkov reports: no solution for N < 9, exactly one for N = 9 (degrees
