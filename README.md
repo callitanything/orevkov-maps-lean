@@ -8,12 +8,13 @@ This repository contains the Lean 4 files and the Python scripts that accompany 
 - R. Adachi, *An elliptic obstruction for Orevkov maps with the data 𝔖(e), e ≡ 1 (mod 3)*
   (paper II below), Hexagon preprint hexagon:2612.01005;
 - R. Adachi, *Local models of Orevkov maps over the singular points of the branch curve*
-  (paper III below).
+  (paper III below);
+- R. Adachi, *A pencil at infinity for Orevkov maps* (paper IV below).
 
 The appendix of each paper lists which statements of the paper are proved here, with the names
 of the Lean theorems, and which scripts check which identities. The geometric facts that the proofs use are stated as the
 hypotheses of structures (`BoundaryData`, `LeafData`, `ShapeData`, `OrevkovData`, `Config`,
-`GConfig`); the appendix
+`GConfig`, `PencilSetting`); the appendix
 says which statement of the paper gives each hypothesis.
 
 ## The statement checked by Comparator (paper I)
@@ -68,7 +69,8 @@ lake build
 ./scripts/verify-comparator.sh   # needs Linux and bubblewrap
 ```
 
-The scripts need Python 3.12 or later, and those of paper II also SymPy 1.14 or later. Run them from the
+The scripts need Python 3.12 or later, and those of paper II and `check_pencil_family.py` also
+SymPy 1.14 or later. Run them from the
 root of the repository, for instance `python scripts/plane_model.py`; each prints its checks and
 exits with a non-zero status if one fails.
 
@@ -92,6 +94,14 @@ Paper III, in `PlaneJacobian/Orevkov/`: `LocalModels` (the numerical local model
 and the count of their local degrees) and `LocalBranches` (the local branches with at least two
 characteristic pairs), with `Examples` (the three solutions of topological degrees 16, 21 and 22);
 in `scripts/`: `local_models_over_cusps.py`.
+
+Paper IV, in `PlaneJacobian/Orevkov/`: `Relations` (consequences of Orevkov's relations),
+`Reduced`, `ForestRelabel`, `Pencil`, `PencilSetting`, `Multiplicities`, `Semidefinite`,
+`Canonical`, `PencilDegree`, `PencilGeometry` and `SeriesPencil` (the weighted trees of the
+boundary and the pencil of Theorem 1.2); in `scripts/`: `orevkov_splice_solutions.py` (the
+solutions of Orevkov's relations), `domain_boundary_from_splice.py` (the boundary tree of each
+solution and the counts of Table 4), `boundary_scan.py` and `limit_curve_check.py` (the counts and
+the examples of Sections 6 and 7), and `check_pencil_family.py` (the family of Corollary 1.5).
 
 Comments in these files refer to statements of the papers by their printed numbers.
 `Challenge.lean`, `Solution.lean`, `comparator.json` and
