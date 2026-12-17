@@ -3,19 +3,22 @@
 This repository contains the Lean 4 files and the Python scripts that accompany the papers
 
 - R. Adachi, *Orevkov maps: the boundary of a possible counterexample to the plane Jacobian
-  conjecture*, Hexagon preprint hexagon:2612.00809
-  (<https://hexagonmath.org/2612.00809v2>; paper I below);
+  conjecture* (paper I below), Hexagon preprint
+  [hexagon:2612.00809](https://hexagonmath.org/2612.00809);
 - R. Adachi, *An elliptic obstruction for Orevkov maps with the data 𝔖(e), e ≡ 1 (mod 3)*
-  (paper II below), Hexagon preprint hexagon:2612.01005;
+  (paper II below), Hexagon preprint [hexagon:2612.01005](https://hexagonmath.org/2612.01005);
 - R. Adachi, *Local models of Orevkov maps over the singular points of the branch curve*
-  (paper III below);
-- R. Adachi, *A pencil at infinity for Orevkov maps* (paper IV below).
+  (paper III below), Hexagon preprint [hexagon:2612.01330](https://hexagonmath.org/2612.01330);
+- R. Adachi, *A pencil at infinity for Orevkov maps* (paper IV below), Hexagon preprint
+  [hexagon:2612.01169](https://hexagonmath.org/2612.01169).
 
 The appendix of each paper lists which statements of the paper are proved here, with the names
-of the Lean theorems, and which scripts check which identities. The geometric facts that the proofs use are stated as the
-hypotheses of structures (`BoundaryData`, `LeafData`, `ShapeData`, `OrevkovData`, `Config`,
-`GConfig`, `PencilSetting`); the appendix
-says which statement of the paper gives each hypothesis.
+of the Lean theorems; papers II–IV also say what their scripts compute. The geometry is not
+formalized: the geometric facts that the proofs use are stated as hypotheses, most of them as the
+fields of structures (`BoundaryData`, `LeafData`, `ShapeData` and `OrevkovData` for paper I;
+`NormalForm` for paper II; `Config` and `GConfig` for paper III; `OrevkovData`, `Weights`,
+`PencilSetting`, `LineSetting` and `PencilGeometry` for paper IV). The appendix says where the
+hypotheses come from.
 
 ## The statement checked by Comparator (paper I)
 
@@ -69,13 +72,13 @@ lake build
 ./scripts/verify-comparator.sh   # needs Linux and bubblewrap
 ```
 
-The scripts need Python 3.12 or later, and those of paper II and `check_pencil_family.py` also
-SymPy 1.14 or later. Run them from the
-root of the repository, for instance `python scripts/plane_model.py`; each prints its checks and
-exits with a non-zero status if one fails.
+The scripts need Python 3.12 or later; `boundary_graph_general_e.py` and `check_pencil_family.py`
+also need SymPy 1.14 or later. Run them from the root of the repository, for instance
+`python scripts/plane_model.py`; each prints its checks and exits with a non-zero status if one
+fails.
 
 The files contain no `sorry` other than the statement in `Challenge.lean`, and declare no axioms.
-The theorems listed in the paper depend only on the axioms `propext`, `Classical.choice` and
+The theorems listed in the papers depend only on the axioms `propext`, `Classical.choice` and
 `Quot.sound` (check with `#print axioms`).
 
 ## Files
@@ -104,16 +107,16 @@ solution and the counts of Table 4), `boundary_scan.py` and `limit_curve_check.p
 the examples of Sections 6 and 7), and `check_pencil_family.py` (the family of Corollary 1.5).
 
 Comments in these files refer to statements of the papers by their printed numbers.
-`Challenge.lean`, `Solution.lean`, `comparator.json` and
-`formalization.yaml` are the submission to the Palomar registry; `scripts/verify-comparator.sh` is
-copied from the Palomar template.
+`Challenge.lean`, `Solution.lean`, `comparator.json` and `formalization.yaml` (paper I only) follow
+the format of the Palomar registry, in which the formalization is not registered;
+`scripts/verify-comparator.sh` is copied from the Palomar template.
 
 ## Authorship and AI disclosure
 
 The Lean files were written with Claude Fable 5.2 and Claude Opus 5.5 (Anthropic), as stated in
-the paper. The author directed the work: the statements and the hypotheses of the structures were
+the papers. The author directed the work: the statements and the hypotheses of the structures were
 designed in an AI session under the author's direction and checked numerically before the proofs were
-written by AI agents; `lake build` and Comparator check the proofs. The paper was read by
+written by AI agents; `lake build` and Comparator check the proofs. Each paper was read by
 independent AI readers, who compared the Lean statements and hypotheses with the paper. No human
 expert has reviewed the formalization.
 
