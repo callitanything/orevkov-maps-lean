@@ -1,0 +1,71 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install elan
+        # The installer script is fixed to a commit; it downloads the latest release of elan.
+        # The Lean toolchain comes from lean-toolchain, so elan installs no default.
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/36ddaff586712bd1b667caf5ee2a55137eb5a89a/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build
+        run: |
+          lake exe cache get
+          lake build 2>&1 | tee build.log
+      - name: Reject sorry outside Challenge.lean
+        # Lean only warns about sorry. Challenge.lean states its theorem without a proof on purpose.
+        run: |
+          if grep -E 'declaration uses .?sorry' build.log | grep -v 'Challenge\.lean'; then
+            exit 1
+          fi
+      - name: Run Comparator
+        # Ubuntu 24.04 blocks the unprivileged user namespaces that bubblewrap needs.
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          ./scripts/verify-comparator.sh
+
+  scripts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install sympy==1.14.0
+      - name: Run every script
+        run: |
+          status=0
+          for script in scripts/*.py; do
+            echo "::group::$script"
+            python "$script" || { echo "::error::$script failed"; status=1; }
+            echo "::endgroup::"
+          done
+          exit $status
