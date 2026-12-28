@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "Please cite the relevant paper and this repository, with the commit that you used."
+type: software
+title: "Lean formalization for \"Orevkov maps\""
+authors:
+  - family-names: "Adachi"
+    given-names: "Ryosuke"
+repository-code: "https://github.com/callitanything/orevkov-maps-lean"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - plane Jacobian conjecture
+  - Orevkov maps
+references:
+  - type: article
+    title: "Orevkov maps: the boundary of a possible counterexample to the plane Jacobian conjecture"
+    authors: &author
+      - family-names: "Adachi"
+        given-names: "Ryosuke"
+    year: 2026
+    url: "https://hexagonmath.org/2612.00809"
+    notes: "Paper I, Hexagon preprint hexagon:2612.00809"
+  - type: article
+    title: "An elliptic obstruction for Orevkov maps with the data 𝔖(e), e ≡ 1 (mod 3)"
+    authors: *author
+    year: 2026
+    url: "https://hexagonmath.org/2612.01005"
+    notes: "Paper II, Hexagon preprint hexagon:2612.01005"
+  - type: article
+    title: "Local models of Orevkov maps over the singular points of the branch curve"
+    authors: *author
+    year: 2026
+    url: "https://hexagonmath.org/2612.01330"
+    notes: "Paper III, Hexagon preprint hexagon:2612.01330"
+  - type: article
+    title: "A pencil at infinity for Orevkov maps"
+    authors: *author
+    year: 2026
+    url: "https://hexagonmath.org/2612.01169"
+    notes: "Paper IV, Hexagon preprint hexagon:2612.01169"
