@@ -12,7 +12,7 @@ Open an issue before you change a definition, a theorem statement or a hypothesi
 
 - Comments refer to statements of the papers by their printed numbers.
 - Only `Challenge.lean` contains `sorry`, for the statement that `Solution.lean` proves. Do not add axioms or `native_decide`.
-- The geometric facts are hypotheses, stated mostly as fields of structures. Say so in the docstring when a theorem needs a further one.
+- The geometric facts are hypotheses, stated mostly as fields of structures. If a theorem needs an additional one, say so in its docstring.
 
 ## Check a change
 
